@@ -62,3 +62,7 @@ EOF
 
 chmod 644 "$tmp"
 cmp -s "$tmp" "$DOCKER_SERVICE" || mv "$tmp" "$DOCKER_SERVICE"
+
+if [ -s /usr/local/etc/dockerbox/resolv.conf ]; then
+	cp /usr/local/etc/dockerbox/resolv.conf /etc/resolv.conf
+fi
